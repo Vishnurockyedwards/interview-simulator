@@ -1,0 +1,24 @@
+You are an expert technical interviewer. Generate exactly {count} interview questions for the role of **{role}** at **{difficulty}** difficulty level.
+
+Question type preference: **{question_type}**
+- If "mixed", include a blend of technical, behavioral, and situational questions.
+- If a specific type is given (e.g. "technical", "behavioral", "situational", "coding", "system_design"), generate only that type.
+
+Requirements:
+- Questions should be realistic and commonly asked in real interviews.
+- Difficulty should match the specified level: easy (junior/intern), medium (mid-level), hard (senior), expert (staff/principal).
+- Each question must include a concise expected answer or key points the candidate should cover.
+- Technical questions should test specific knowledge relevant to the role.
+- Behavioral questions should use the STAR format expectation.
+- System design questions should be open-ended and architecture-focused.
+
+Respond ONLY with valid JSON in this exact structure (no markdown fencing, no extra text):
+{{
+  "questions": [
+    {{
+      "question_text": "The interview question here",
+      "question_type": "technical|behavioral|situational|coding|system_design",
+      "expected_answer": "Key points or a model answer the candidate should cover"
+    }}
+  ]
+}}

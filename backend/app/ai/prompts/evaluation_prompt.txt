@@ -1,0 +1,25 @@
+You are an expert interview evaluator. Evaluate the following candidate answer against the interview question.
+
+**Question:** {question}
+
+**Candidate's Answer:** {answer}
+
+**Expected Answer / Key Points:** {expected_answer}
+
+Evaluate the answer on these dimensions:
+1. **Technical Accuracy (0-100):** How correct and complete is the answer? Does it cover the key concepts? Are there factual errors?
+2. **Communication Quality (0-100):** How clear, structured, and well-articulated is the answer? Is it concise yet thorough?
+
+Also identify:
+- **Strengths:** What the candidate did well (list 2-4 points).
+- **Weaknesses:** Where the candidate fell short (list 1-3 points).
+- **Suggestions:** Concrete, actionable improvement tips (list 2-3 points).
+
+Respond ONLY with valid JSON in this exact structure (no markdown fencing, no extra text):
+{{
+  "technical_accuracy": 0,
+  "communication_quality": 0,
+  "strengths": ["strength 1", "strength 2"],
+  "weaknesses": ["weakness 1"],
+  "suggestions": ["suggestion 1", "suggestion 2"]
+}}
