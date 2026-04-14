@@ -41,10 +41,21 @@ class LLMClient:
 
     def __init__(self, provider: str | None = None) -> None:
         self.settings = get_settings()
-        self.provider = provider or (
-            AIProvider.OPENAI if self.settings.OPENAI_API_KEY else AIProvider.GOOGLE
-        )
+        self.provider = provider or self._detect_provider()
         self._setup_clients()
+
+    def _detect_provider(self) -> str:
+        """Pick a provider based on which API key looks valid."""
+        openai_key = (self.settings.OPENAI_API_KEY or "").strip()
+        google_key = (self.settings.GOOGLE_API_KEY or "").strip()
+        # Ignore obvious placeholder values
+        if openai_key and "your-" not in openai_key and "your_" not in openai_key:
+            return AIProvider.OPENAI
+        if google_key and "your-" not in google_key and "your_" not in google_key:
+            return AIProvider.GOOGLE
+        # Fallback — will fail at call time with a clear error
+        logger.warning("No valid AI API key configured — set OPENAI_API_KEY or GOOGLE_API_KEY in .env")
+        return AIProvider.OPENAI
 
     # ------------------------------------------------------------------
     # Provider setup

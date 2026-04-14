@@ -19,28 +19,27 @@ export default function Timer({ mode = 'up', initialSeconds = 0, onTimeUp }) {
         return prev + 1;
       });
     }, 1000);
-
     return () => clearInterval(intervalRef.current);
   }, [mode, onTimeUp]);
 
-  const formatTime = (totalSeconds) => {
-    const mins = Math.floor(totalSeconds / 60);
-    const secs = totalSeconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  const formatTime = (total) => {
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
   const isWarning = mode === 'down' && seconds <= 60 && seconds > 0;
 
   return (
     <div
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono font-medium transition-colors ${
+      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono font-semibold backdrop-blur-md border transition-all ${
         isWarning
-          ? 'bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400 animate-pulse'
-          : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
+          ? 'bg-rose-500/15 border-rose-500/40 text-rose-300 animate-pulse'
+          : 'bg-white/5 border-white/10 text-slate-200'
       }`}
     >
-      <Clock className="w-4 h-4" />
-      {formatTime(seconds)}
+      <Clock className="w-4 h-4 text-violet-400" />
+      <span className="tabular-nums">{formatTime(seconds)}</span>
     </div>
   );
 }

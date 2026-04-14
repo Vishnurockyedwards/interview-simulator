@@ -26,8 +26,13 @@ async def lifespan(app: FastAPI):
 
     # Import engine here to avoid circular imports at module level
     from app.db.session import engine  # noqa: F811
+    from app.db.base import Base
+    import app.models  # noqa: F401 – ensure all models are registered on Base
 
-    logger.info("Database engine created")
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
+    logger.info("Database tables created / verified")
 
     yield
 

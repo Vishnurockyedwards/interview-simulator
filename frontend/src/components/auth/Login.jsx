@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import Button from '../common/Button';
 
 export default function Login() {
@@ -13,16 +13,13 @@ export default function Login() {
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
     setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.email || !form.password) {
-      setError('Please fill in all fields');
-      return;
-    }
+    if (!form.email || !form.password) { setError('Please fill in all fields'); return; }
     setLoading(true);
     setError('');
     try {
@@ -37,81 +34,63 @@ export default function Login() {
 
   return (
     <div className="animate-fade-in">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-          Welcome back
+      <div className="mb-8">
+        <span className="pill mb-3">Welcome back</span>
+        <h2 className="text-4xl font-display font-bold text-white tracking-tight">
+          Log in to <span className="gradient-text">InterviewAI</span>
         </h2>
-        <p className="mt-2 text-gray-500 dark:text-gray-400">
-          Log in to continue your interview practice
-        </p>
+        <p className="mt-2 text-slate-400">Pick up right where you left off.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {error && (
-          <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm">
+          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm">
             {error}
           </div>
         )}
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Email
-          </label>
+          <label className="block text-sm font-medium text-slate-300 mb-2">Email</label>
           <div className="relative">
-            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              className="input-field pl-10"
-              autoComplete="email"
+              type="email" name="email" value={form.email} onChange={handleChange}
+              placeholder="you@example.com" className="input-field pl-10" autoComplete="email"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Password
-          </label>
+          <div className="flex items-center justify-between mb-2">
+            <label className="text-sm font-medium text-slate-300">Password</label>
+            <a className="text-xs text-violet-400 hover:text-violet-300 font-medium">Forgot?</a>
+          </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <input
-              type={showPassword ? 'text' : 'password'}
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              className="input-field pl-10 pr-10"
-              autoComplete="current-password"
+              type={showPassword ? 'text' : 'password'} name="password" value={form.password}
+              onChange={handleChange} placeholder="Enter your password"
+              className="input-field pl-10 pr-10" autoComplete="current-password"
             />
             <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              type="button" onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
             >
-              {showPassword ? (
-                <EyeOff className="w-4 h-4" />
-              ) : (
-                <Eye className="w-4 h-4" />
-              )}
+              {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         <Button type="submit" loading={loading} className="w-full" size="lg">
           Log in
+          <ArrowRight className="w-4 h-4" />
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-        Don&apos;t have an account?{' '}
-        <Link
-          to="/signup"
-          className="font-medium text-primary-600 hover:text-primary-500 transition-colors"
-        >
-          Sign up
+      <p className="mt-8 text-center text-sm text-slate-400">
+        New here?{' '}
+        <Link to="/signup" className="font-semibold gradient-text-static hover:opacity-80 transition">
+          Create an account
         </Link>
       </p>
     </div>

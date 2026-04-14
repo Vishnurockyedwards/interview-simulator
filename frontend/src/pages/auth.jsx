@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { Brain } from 'lucide-react';
+import { Sparkles, Bot, Mic, BarChart3, Shield } from 'lucide-react';
 import Login from '../components/auth/Login';
 import Signup from '../components/auth/Signup';
 
@@ -8,41 +8,66 @@ export default function AuthPage() {
   const isLogin = location.pathname === '/login';
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex">
-      {/* Left decorative panel (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 gradient-bg relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRoLTJ2LTRoMnYyaDR2MmgtdnptMC0yMGgtMnY0aDJ2MmgtNHYtMmgtMnYtNGgydi0yaDR2MnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
-        <div className="relative flex flex-col items-center justify-center w-full px-12">
-          <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-sm mb-8">
-            <Brain className="w-12 h-12 text-white" />
+    <div className="min-h-[calc(100vh-5rem)] flex items-stretch">
+      {/* Left panel */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-cyan-600 animate-gradient-shift bg-[length:200%_200%]" />
+        <div className="absolute inset-0 bg-grid opacity-30" />
+        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-white/20 blur-3xl animate-float" />
+        <div className="absolute -bottom-32 -right-20 w-96 h-96 rounded-full bg-cyan-300/30 blur-3xl animate-float-slow" />
+
+        <div className="relative flex flex-col justify-between w-full p-14">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-white/20 backdrop-blur-md">
+              <Sparkles className="w-6 h-6 text-white" />
+            </div>
+            <span className="text-xl font-display font-bold text-white">InterviewAI</span>
           </div>
-          <h2 className="text-3xl font-bold text-white text-center mb-4">
-            AI Interview Simulator
-          </h2>
-          <p className="text-white/70 text-center max-w-md leading-relaxed">
-            Practice with AI-generated interview questions, get real-time
-            feedback, and track your progress towards landing your dream job.
-          </p>
-          <div className="mt-12 grid grid-cols-2 gap-4 w-full max-w-sm">
-            {[
-              { value: '10K+', label: 'Questions' },
-              { value: '95%', label: 'Satisfaction' },
-              { value: '500+', label: 'Topics' },
-              { value: '24/7', label: 'Available' },
-            ].map((s, i) => (
-              <div
-                key={i}
-                className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-              >
-                <p className="text-2xl font-bold text-white">{s.value}</p>
-                <p className="text-xs text-white/60 mt-1">{s.label}</p>
-              </div>
-            ))}
+
+          <div className="animate-slide-up">
+            <h2 className="text-5xl font-display font-bold text-white leading-tight tracking-tight">
+              Land the offer.<br />
+              <span className="text-white/70">Not just the interview.</span>
+            </h2>
+            <p className="mt-6 text-white/80 text-lg max-w-md leading-relaxed">
+              Live AI interviewer, real-time evaluation, and a personalized study plan — in one place.
+            </p>
+
+            <div className="mt-10 space-y-3">
+              {[
+                { icon: Bot,      text: 'Questions tailored to your role & level' },
+                { icon: Mic,      text: 'Voice mode with pacing & confidence analysis' },
+                { icon: BarChart3,text: 'Weekly analytics and weak-area detection' },
+                { icon: Shield,   text: 'Encrypted end-to-end. Private by default.' },
+              ].map(({ icon: Icon, text }, i) => (
+                <div key={i} className="flex items-center gap-3 text-white/90">
+                  <div className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center">
+                    <Icon className="w-4 h-4 text-white" />
+                  </div>
+                  <span className="text-sm">{text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-8 text-white/60 text-xs">
+            <div>
+              <p className="text-3xl font-display font-bold text-white">10K+</p>
+              <p>Interviews run</p>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-white">4.9★</p>
+              <p>User rating</p>
+            </div>
+            <div>
+              <p className="text-3xl font-display font-bold text-white">24/7</p>
+              <p>Always on</p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Right form panel */}
+      {/* Right form */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-md">
           {isLogin ? <Login /> : <Signup />}

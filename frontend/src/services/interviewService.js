@@ -17,12 +17,22 @@ const interviewService = {
   },
 
   async submitAnswer(interviewId, data) {
-    const response = await api.post(`/interviews/${interviewId}/answer`, data);
+    const response = await api.post(`/responses/submit`, {
+      question_id: data.questionId,
+      answer_text: data.answer,
+      is_voice_input: false,
+    });
     return response.data;
   },
 
   async submitVoice(interviewId, data) {
-    const response = await api.post(`/interviews/${interviewId}/voice`, data);
+    const formData = new FormData();
+    formData.append('audio', data.audio);
+    const response = await api.post(
+      `/responses/voice?question_id=${data.questionId}`,
+      formData,
+      { headers: { 'Content-Type': 'multipart/form-data' } }
+    );
     return response.data;
   },
 

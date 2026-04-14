@@ -1,50 +1,43 @@
-import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { TrendingUp, TrendingDown } from 'lucide-react';
+
+const palette = {
+  primary: { ring: 'from-violet-500 to-fuchsia-500', glow: 'bg-violet-500/20' },
+  green:   { ring: 'from-emerald-500 to-green-400', glow: 'bg-emerald-500/20' },
+  amber:   { ring: 'from-amber-500 to-orange-500',  glow: 'bg-amber-500/20' },
+  blue:    { ring: 'from-cyan-500 to-blue-500',     glow: 'bg-cyan-500/20' },
+};
 
 export default function AnalyticsCard({ icon: Icon, label, value, change, color = 'primary' }) {
-  const colorMap = {
-    primary: 'from-primary-500 to-purple-500',
-    green: 'from-green-500 to-emerald-500',
-    amber: 'from-amber-500 to-orange-500',
-    blue: 'from-blue-500 to-cyan-500',
-  };
-
-  const bgColorMap = {
-    primary: 'bg-primary-50 dark:bg-primary-950/30',
-    green: 'bg-green-50 dark:bg-green-950/30',
-    amber: 'bg-amber-50 dark:bg-amber-950/30',
-    blue: 'bg-blue-50 dark:bg-blue-950/30',
-  };
-
+  const p = palette[color] || palette.primary;
   const changeNum = parseFloat(change);
   const isPositive = changeNum > 0;
-  const isNeutral = changeNum === 0 || isNaN(changeNum);
+  const hasChange = change !== undefined && !isNaN(changeNum) && changeNum !== 0;
 
   return (
-    <div className="glass-card p-6 card-hover">
-      <div className="flex items-start justify-between">
-        <div className={`p-3 rounded-xl ${bgColorMap[color]}`}>
-          <Icon className={`w-5 h-5 bg-gradient-to-r ${colorMap[color]} bg-clip-text`} style={{ color: color === 'primary' ? '#6366f1' : color === 'green' ? '#22c55e' : color === 'amber' ? '#f59e0b' : '#3b82f6' }} />
-        </div>
-        {change !== undefined && !isNeutral && (
-          <div
-            className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full ${
-              isPositive
-                ? 'bg-green-100 dark:bg-green-950/50 text-green-600 dark:text-green-400'
-                : 'bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400'
-            }`}
-          >
-            {isPositive ? (
-              <TrendingUp className="w-3 h-3" />
-            ) : (
-              <TrendingDown className="w-3 h-3" />
-            )}
-            {Math.abs(changeNum)}%
+    <div className="group relative surface p-6 card-hover overflow-hidden">
+      <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full ${p.glow} blur-2xl opacity-60 group-hover:opacity-100 transition-opacity`} />
+      <div className="relative">
+        <div className="flex items-start justify-between">
+          <div className={`p-3 rounded-xl bg-gradient-to-br ${p.ring} shadow-lg`}>
+            <Icon className="w-5 h-5 text-white" />
           </div>
-        )}
-      </div>
-      <div className="mt-4">
-        <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{label}</p>
+          {hasChange && (
+            <div
+              className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur ${
+                isPositive
+                  ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300'
+                  : 'bg-rose-500/15 border border-rose-500/30 text-rose-300'
+              }`}
+            >
+              {isPositive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+              {Math.abs(changeNum)}%
+            </div>
+          )}
+        </div>
+        <div className="mt-5">
+          <p className="text-3xl font-display font-bold text-white tracking-tight">{value}</p>
+          <p className="text-sm text-slate-400 mt-1">{label}</p>
+        </div>
       </div>
     </div>
   );
